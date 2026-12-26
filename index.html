@@ -30,5 +30,25 @@ body { background: #f5f0e8; display: grid; place-items: center; padding: 12px; }
     <p class="hint">برای برگشت به جلد، روی تصویر بزنید</p>
   </label>
 </main>
+<audio id="wedding-music" src="Idea%201%20-%20Gibran%20Alcocer.mp3" autoplay preload="auto"></audio>
+<script>
+const music = document.getElementById('wedding-music');
+
+function playMusic() {
+  music.play().then(() => {
+    document.removeEventListener('click', playMusic);
+    document.removeEventListener('keydown', playMusic);
+  }).catch(error => {
+    // Browsers may require a guest's tap before allowing audible playback.
+    if (error.name !== 'NotAllowedError') {
+      console.warn('Unable to play invitation music.', error);
+    }
+  });
+}
+
+document.addEventListener('click', playMusic);
+document.addEventListener('keydown', playMusic);
+playMusic();
+</script>
 </body>
 </html>
