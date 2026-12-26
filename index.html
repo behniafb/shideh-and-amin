@@ -50,6 +50,9 @@ body { background: #f5f0e8; display: grid; place-items: center; padding: 12px; }
 .rsvp-status[data-state="success"] { color: #43512e; }
 .rsvp [hidden] { display: none !important; }
 @media (max-width: 400px) { .rsvp { padding: 24px 18px; } .rsvp-heading h2 { font-size: 27px; } }
+.scroll-cue { display:none; text-align:center; margin:12px auto; width:48px; }
+#toggle:checked ~ .stage .scroll-cue { display:block; }
+.wedding-footer { text-align:center; padding:24px; color:#626246; font:26px/2.5 "Wedding Nastaliq",serif; }
 </style>
 </head>
 <body>
@@ -62,10 +65,10 @@ body { background: #f5f0e8; display: grid; place-items: center; padding: 12px; }
   </label>
   <label class="panel invite-panel" for="toggle" role="button" tabindex="0" aria-label="برگشت به جلد دعوت‌نامه">
     <img src="images/second-page-postal-card.jpg" width="1366" height="2048" alt="متن دعوت‌نامه؛ برای برگشت لمس کنید">
-    <p class="hint">برای برگشت به جلد، روی تصویر بزنید</p>
   </label>
   <video id="opening-video" class="opening-video" src="images/video-opening.mp4" poster="images/first-page-postal.jpg" width="768" height="1366" preload="auto" muted playsinline aria-hidden="true"></video>
   </div>
+  <a class="scroll-cue" href="#rsvp-title" aria-label="پایین بروید"><img src="images/scroll-down.gif" width="40" height="40" alt="پایین بروید"></a>
   <section class="rsvp" aria-labelledby="rsvp-title">
     <div class="rsvp-heading">
       <div class="rsvp-ornament" aria-hidden="true">❦</div>
@@ -76,7 +79,7 @@ body { background: #f5f0e8; display: grid; place-items: center; padding: 12px; }
     <form id="rsvp-form">
       <div class="rsvp-field">
         <label for="rsvp-family">نام خانوادگی</label>
-        <input id="rsvp-family" name="family" type="text" autocomplete="family-name" maxlength="100" placeholder="مثلاً احمدی" required>
+        <input id="rsvp-family" name="family" type="text" autocomplete="family-name" maxlength="100" placeholder="احمدی" required>
       </div>
       <div class="rsvp-field">
         <label for="rsvp-phone">شمارهٔ تماس</label>
@@ -98,6 +101,7 @@ body { background: #f5f0e8; display: grid; place-items: center; padding: 12px; }
       <p id="rsvp-status" class="rsvp-status" role="status" aria-live="polite" hidden></p>
     </form>
   </section>
+  <footer class="wedding-footer">شیده❤امین</footer>
 </main>
 <audio id="wedding-music" src="Idea%201%20-%20Gibran%20Alcocer.mp3" autoplay preload="auto"></audio>
 <script>
