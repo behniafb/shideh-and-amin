@@ -6,9 +6,10 @@
 <title>دعوت‌نامه</title>
 <style>
 @font-face { font-family: 'Wedding Nastaliq'; src: url('fonts/NotoNastaliqUrdu.ttf') format('truetype'); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Wedding Zeytoon'; src: url('fonts/IRZeytoon.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
-body { background: #f5f0e8; display: grid; place-items: center; padding: 12px; }
+body { background: #f5f0e8; display: grid; place-items: center; padding: 12px; font-family: 'Wedding Zeytoon', Tahoma, sans-serif; }
 #toggle { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .stage { width: min(100%, 560px); }
 .card-frame { position: relative; overflow: hidden; transition: height .35s ease; }
@@ -22,8 +23,8 @@ body { background: #f5f0e8; display: grid; place-items: center; padding: 12px; }
 .stage.is-opening .opening-video { opacity: 1; visibility: visible; }
 .stage.is-revealing .opening-video { opacity: 0; }
 .stage.is-opening .hint { visibility: hidden; }
-.hint { margin: 12px 0 0; text-align: center; color: #746b5d; font: 14px/1.8 sans-serif; }
-.rsvp { display: none; max-width: 430px; margin: 24px auto 12px; padding: 28px 24px; background: #f8f3e9; color: #514b3c; border: 1px solid #d5c9ad; border-radius: 22px; font: 20px/2.6 'Wedding Nastaliq', Tahoma, serif; }
+.hint { margin: 12px 0 0; text-align: center; color: #746b5d; font: 14px/1.8 'Wedding Zeytoon', Tahoma, sans-serif; }
+.rsvp { display: none; max-width: 430px; margin: 24px auto 12px; padding: 28px 24px; background: #f8f3e9; color: #514b3c; border: 1px solid #d5c9ad; border-radius: 22px; font: 20px/2.6 'Wedding Nastaliq', 'Wedding Zeytoon', serif; }
 #toggle:checked ~ .stage .rsvp { display: block; }
 .rsvp-heading { text-align: center; margin-bottom: 22px; }
 .rsvp-heading p, .rsvp-heading h2 { margin: 0; font-weight: 400; }
@@ -35,7 +36,7 @@ body { background: #f5f0e8; display: grid; place-items: center; padding: 12px; }
 .rsvp-field > label, .rsvp legend { font-size: 19px; }
 .rsvp input[type="text"], .rsvp input[type="tel"] { width: 100%; min-width: 0; border: 1px solid #d5c9ad; background: #fffcf5; color: #514b3c; border-radius: 9px; padding: 8px 14px; font: inherit; }
 .rsvp input::placeholder { color: #746b5d; opacity: 1; }
-.rsvp input[type="tel"], .rsvp input[inputmode="numeric"] { min-height: 54px; font: 18px/1.8 Tahoma, sans-serif; }
+.rsvp input[type="tel"], .rsvp input[inputmode="numeric"] { min-height: 54px; font: 18px/1.8 'Wedding Zeytoon', Tahoma, sans-serif; }
 .rsvp fieldset { border: 0; padding: 0; margin: 20px 0 0; min-width: 0; }
 .rsvp legend { padding: 0; margin-bottom: 8px; }
 .rsvp-choices { display: grid; gap: 9px; }
@@ -53,7 +54,7 @@ body { background: #f5f0e8; display: grid; place-items: center; padding: 12px; }
 .scroll-cue { display:none; text-align:center; margin:12px auto; width:48px; }
 #toggle:checked ~ .stage .scroll-cue { display:block; }
 .wedding-footer { text-align:center; padding:24px; color:#626246; font:26px/2.5 "Wedding Nastaliq",serif; }
-.lt1-section { display: none; padding: 28px 0 12px; color: #5d5145; text-align: center; font: 15px/2 Tahoma, sans-serif; scroll-margin-top: 20px; }
+.lt1-section { display: none; padding: 28px 0 12px; color: #5d5145; text-align: center; font: 15px/2 'Wedding Zeytoon', Tahoma, sans-serif; scroll-margin-top: 20px; }
 #toggle:checked ~ .stage .lt1-section { display: block; }
 .lt1-section__title { display: flex; align-items: center; gap: 20px; max-width: 390px; margin: 0 auto 10px; font-size: 26px; line-height: 1.8; }
 .lt1-section__title::before, .lt1-section__title::after { content: ''; flex: 1; height: 1px; background: #d0cbc1; }
