@@ -25,7 +25,7 @@
 html, body { margin: 0; min-height: 100%; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { background: #f5f0e8; display: grid; place-items: center; padding: 12px; font-family: 'Wedding Zeytoon', Tahoma, sans-serif; }
+body { background: #f5f0e8; display: grid; place-items: center; padding: 12px; font-family: 'Wedding Zeytoon', Tahoma, sans-serif; font-size: 18px; }
 #toggle { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .stage { width: min(100%, 560px); }
 .card-frame { position: relative; overflow: hidden; transition: height .35s ease; }
@@ -40,7 +40,7 @@ body { background: #f5f0e8; display: grid; place-items: center; padding: 12px; f
 .stage.is-opening .opening-video { opacity: 1; visibility: visible; }
 .stage.is-revealing .opening-video { opacity: 0; }
 .stage.is-opening .hint { visibility: hidden; }
-.hint { margin: 12px 0 0; text-align: center; color: #746b5d; font: 14px/1.8 'Wedding Zeytoon', Tahoma, sans-serif; }
+.hint { margin: 12px 0 0; text-align: center; color: #746b5d; font: 16px/1.8 'Wedding Zeytoon', Tahoma, sans-serif; }
 .rsvp { display: none; max-width: 430px; margin: 24px auto 12px; padding: 28px 24px; background: #f8f3e9; color: #514b3c; border: 1px solid #d5c9ad; border-radius: 22px; font: 20px/2.6 'Wedding Nastaliq', 'Wedding Zeytoon', serif; }
 #toggle:checked ~ .stage .rsvp { display: block; }
 .rsvp-heading { text-align: center; margin-bottom: 22px; }
@@ -70,7 +70,7 @@ body { background: #f5f0e8; display: grid; place-items: center; padding: 12px; f
 .scroll-cue { display:none; text-align:center; margin:12px auto; width:48px; }
 #toggle:checked ~ .stage .scroll-cue { display:block; }
 .wedding-footer { text-align:center; padding:24px; color:#626246; font:26px/2.5 "Wedding Nastaliq",serif; }
-.lt1-section { display: none; padding: 28px 0 12px; color: #5d5145; text-align: center; font: 15px/2 'Wedding Zeytoon', Tahoma, sans-serif; scroll-margin-top: 20px; }
+.lt1-section { display: none; padding: 28px 0 12px; color: #5d5145; text-align: center; font: 17px/2 'Wedding Zeytoon', Tahoma, sans-serif; scroll-margin-top: 20px; }
 #toggle:checked ~ .stage .lt1-section { display: block; }
 .lt1-section__title { display: flex; align-items: center; gap: 20px; max-width: 390px; margin: 0 auto 10px; font-size: 26px; line-height: 1.8; }
 .lt1-section__title::before, .lt1-section__title::after { content: ''; flex: 1; height: 1px; background: #d0cbc1; }
@@ -83,11 +83,11 @@ body { background: #f5f0e8; display: grid; place-items: center; padding: 12px; f
 .lt1-event__map iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
 .wed-card-map-marker { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -100%); pointer-events: none; }
 .lt1-event__links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 460px; margin: 22px auto 0; }
-.lt1-event__link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 80px; padding: 10px 3px; border: 1px solid #d7c9a9; border-radius: 8px; color: #5d5145; text-decoration: none; font-size: 14px; }
+.lt1-event__link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 80px; padding: 10px 3px; border: 1px solid #d7c9a9; border-radius: 8px; color: #5d5145; text-decoration: none; font-size: 16px; }
 .lt1-event__link:hover { background: #ecebdf; }
 .lt1-event__link:focus-visible { outline: 2px solid #626246; outline-offset: 3px; }
 .lt1-event__link img { display: block; }
-@media (max-width: 360px) { .lt1-event__links { gap: 6px; } .lt1-event__link { font-size: 12px; } }
+@media (max-width: 360px) { .lt1-event__links { gap: 6px; } .lt1-event__link { font-size: 14px; } }
 </style>
 </head>
 <body>
