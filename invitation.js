@@ -10,6 +10,10 @@
   let revealing = false;
   let fallbackTimer;
 
+  function keepCardAtTop() {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }
+
   async function revealInvitation() {
     if (!opening || revealing) return;
     revealing = true;
@@ -19,6 +23,7 @@
     } catch (error) {
       console.warn('Invitation image could not be decoded.', error.name);
     }
+    keepCardAtTop();
     toggle.checked = true;
     frame.style.height = invitation.offsetHeight + 'px';
     stage.classList.add('is-revealing');
@@ -29,6 +34,7 @@
       frame.removeAttribute('aria-busy');
       opening = false;
       revealing = false;
+      keepCardAtTop();
       invitation.focus({ preventScroll: true });
     }, 350);
   }
@@ -37,6 +43,7 @@
     event.preventDefault();
     if (opening || toggle.checked) return;
     opening = true;
+    keepCardAtTop();
     frame.style.height = frame.offsetHeight + 'px';
     frame.setAttribute('aria-busy', 'true');
     video.muted = true;
