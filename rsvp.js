@@ -6,8 +6,6 @@ const RSVP_ENDPOINT =
   const form = document.getElementById('rsvp-form');
   const family = form.elements.namedItem('family');
   const phone = form.elements.namedItem('phone');
-  const guests = form.elements.namedItem('guests');
-  const countField = document.getElementById('rsvp-count-field');
   const submit = document.getElementById('rsvp-submit');
   const status = document.getElementById('rsvp-status');
   const configured = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(RSVP_ENDPOINT);
@@ -25,25 +23,15 @@ const RSVP_ENDPOINT =
     return form.querySelector('input[name="attendance"]:checked').value;
   }
 
-  function updateCount() {
-    const attending = attendance() === 'yes';
-    countField.hidden = !attending;
-    guests.disabled = !attending || pending || saved;
-  }
-
   function showStatus(message, state) {
     status.textContent = message;
     status.dataset.state = state;
     status.hidden = false;
   }
 
-  form.querySelectorAll('input[name="attendance"]').forEach(input => {
-    input.addEventListener('change', updateCount);
-  });
-  [family, phone, guests].forEach(input => {
+  [family, phone].forEach(input => {
     input.addEventListener('input', () => input.setCustomValidity(''));
   });
-  updateCount();
   submit.disabled = !configured;
   if (!configured) {
     showStatus('ثبت پاسخ به‌زودی فعال می‌شود.', 'pending');
@@ -54,17 +42,16 @@ const RSVP_ENDPOINT =
     if (!configured || pending || saved) return;
 
     const normalizedPhone = digits(phone.value).replace(/[\s()\-]/g, '');
-    const normalizedGuests = digits(guests.value).trim();
-    family.setCustomValidity(family.value.trim() ? '' : 'لطفاً نام خانوادگی را وارد کنید.');
+    family.setCustomValidity(family.value.trim() ? '' : 'لطفاً نام و نام خانوادگی را وارد کنید.');
     phone.setCustomValidity(/^\+?\d{7,15}$/.test(normalizedPhone) ? '' : 'لطفاً شمارهٔ تماس معتبر وارد کنید.');
-    guests.setCustomValidity(attendance() === 'no' || /^[1-9]\d{0,2}$/.test(normalizedGuests) ? '' : 'تعداد نفرات را به صورت یک عدد صحیح بزرگ‌تر از صفر وارد کنید.');
     if (!form.reportValidity()) return;
 
     const payload = {
       family: family.value.trim(),
       phone: normalizedPhone,
       attendance: attendance(),
-      guests: attendance() === 'yes' ? Number(normalizedGuests) : 0
+      // The deployed endpoint requires this legacy field; count only the respondent.
+      guests: attendance() === 'yes' ? 1 : 0
     };
     const serialized = JSON.stringify(payload);
     // Reuse the ID on retry if a response was saved but its confirmation was lost.
@@ -106,7 +93,6 @@ const RSVP_ENDPOINT =
       if (!saved) {
         form.querySelectorAll('input, button').forEach(input => { input.disabled = false; });
         submit.textContent = 'ثبت پاسخ';
-        updateCount();
       }
     }
   });

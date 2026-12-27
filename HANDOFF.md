@@ -10,15 +10,16 @@
 
 ## Implemented
 
-1. Persian RTL invitation, responsive up to a 560px card width.
+1. Persian RTL invitation, responsive up to a 560px card width. Both postal-card images and the opening video have matching 16px corner radii.
 2. Owner-supplied cover and second-page JPGs in `images/`.
 3. Opening MP4 plays inline and muted on cover activation. JavaScript pauses it at approximately 4 seconds; the source file itself is still 5 seconds. The second page fades in, with playback-error/stall fallback, repeated-tap protection, keyboard activation, and return/replay behavior.
-4. Owner-supplied MP3 attempts autoplay and retries on a guest's click/keypress when blocked by the browser. Background music continues independently of the muted transition.
-5. Animated GIF scroll cue leading to the venue section, and footer `شیده❤امین`.
-6. Venue section matching the supplied reference: باغ عمارت صدرا; شهریار، بزرگراه باغستان، جاده رضی آباد، باغ عمارت صدرا; reception text; Google Maps iframe and marker; Balad, Neshan, Google Maps, and Waze links. Map center: `35.661053261663,51.096483972102`. Icons are self-hosted.
-7. Classic Farsi RSVP: family name, required contact phone, attendance yes/no, and family count including the respondent. Non-attendance hides the count and saves zero.
+4. Owner-supplied MP3 requests audible playback immediately when the page loads and retries once on `canplay` if it has not succeeded. Browsers may still require guest interaction for audible playback; retain click/keypress fallback. Website code cannot guarantee audible autoplay on a fresh browser visit. Background music continues independently of the muted transition. Browser tests mock playback and verify attempts/fallback, not actual permission or audible output.
+5. Animated GIF scroll cue smoothly scrolls to the venue anchor (native hash navigation, with instant scrolling for reduced-motion preferences), and footer `شیده❤امین`.
+6. Venue section matching the supplied reference: باغ عمارت صدرا; شهریار، بزرگراه باغستان، جاده رضی آباد، باغ عمارت صدرا; reception text; Google Maps iframe and marker; navigation buttons in RTL reading order: Balad, Google Maps, Neshan, Waze. Map center: `35.661053261663,51.096483972102`. Icons are self-hosted.
+7. Classic Farsi RSVP: full name (`نام و نام خانوادگی`), required contact phone, and attendance yes/no. Name/phone fields have no example placeholders; the guest-count control is removed. To remain compatible with the existing deployed Google endpoint, the frontend retains the `family` payload key for the full name and sends legacy `guests: 1` for yes, `0` for no. New values count respondents, not family size; older rows may still contain family counts. Sheet columns and Google deployment are unchanged.
 8. Real Google Apps Script integration storing rows in the owner's private Google Sheet. A success message requires a matching server acknowledgment. Persian/Arabic digits normalize; leading phone zeroes are preserved. Server validation, formula escaping, a write lock, and request-ID retry deduplication are implemented.
-9. Typography: self-hosted IRZeytoon for editable non-Nastaliq Persian UI; existing Noto Nastaliq Urdu styling retained for the RSVP and footer. Phone/count fields use Zeytoon. Text baked into JPG/video assets and text inside Google's cross-origin map are outside CSS font control.
+9. Typography: self-hosted IRZeytoon for editable non-Nastaliq Persian UI; existing Noto Nastaliq Urdu styling retained for the RSVP and footer. The phone field uses Zeytoon. Text baked into JPG/video assets and text inside Google's cross-origin map are outside CSS font control.
+10. Sharing: static Open Graph title, description, canonical site URL, and the existing `images/first-page-postal.jpg` cover (941×1672) are included in the HTML head. Publish `index.html` before testing Telegram/WhatsApp previews. Messaging apps control caching, cropping, and whether a preview appears; actual previews in those apps have not been verified.
 
 ## Files and architecture
 
@@ -60,7 +61,7 @@ node tests/test-rsvp-backend.cjs
 python -X utf8 tests/check-rsvp-browser.py
 ```
 
-The browser script needs Windows, Chrome at its configured path, Python, and the `websocket-client` Python package. It creates an isolated temporary Chrome profile. Default RSVP calls are mocked; the external map is real. It checks success/error handling, retry IDs, digit handling, hidden count behavior, fonts, map links, and 320/390/736px overflow.
+The browser script needs Windows, Chrome at its configured path, Python, and the `websocket-client` Python package. It creates an isolated temporary Chrome profile. Default RSVP calls are mocked; the external map is real. It checks success/error handling, retry IDs, digit handling, blank full-name/phone fields, absence of the count control, legacy yes/no count values, sharing metadata and cover dimensions, fonts, map links, and 320/390/736px overflow.
 
 Additional flags:
 
@@ -80,6 +81,6 @@ Deploy only intentional changes to `main`, preserve unrelated files, wait for th
 3. **Owner data operations:** document the private Sheet location outside the public repo, enable useful Sheet filters/totals, and agree on response backup and retention. Prefer Sheet features to a custom dashboard.
 4. **Media delivery:** trim the actual source video to four seconds, remove its unused audio stream and optimize for progressive playback; consider WOFF2 fonts and careful image compression. Preserve original media and verify the first/last-frame handoff. Confirm font reuse rights before broader reuse; IRZeytoon provenance is recorded in `fonts/ZEYTOON-SOURCE.md`.
 5. **Accessibility:** consider a small music pause control and reduced-motion/skip behavior; review keyboard/focus states, contrast, readable font sizes, and touch targets. Avoid adding unrelated controls.
-6. **Sharing and maintenance:** add an approved link-preview image, metadata and favicon; make tests portable and add lightweight CI if continued development warrants it. Keep the existing static architecture and free hosting unless a specific requirement justifies a change.
+6. **Sharing and maintenance:** publish and verify the configured cover-image preview in Telegram/WhatsApp; consider a favicon; make tests portable and add lightweight CI if continued development warrants it. Keep the existing static architecture and free hosting unless a specific requirement justifies a change.
 
 Suggested next-AI prompt: “Read HANDOFF.md, inspect the current branch and user changes, and implement only the priority I select. Preserve the existing design, free hosting, private Google Sheet, and small static architecture. Do not expose credentials or guest data.”

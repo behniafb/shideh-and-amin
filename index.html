@@ -3,12 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>دعوت‌نامه</title>
+<title>دعوت‌نامه عروسی شیده و امین</title>
+<meta name="description" content="دعوت‌نامه عروسی شیده و امین؛ از اینکه در شادی ما شریک هستید، خوشحالیم.">
+<link rel="canonical" href="https://behniafb.github.io/shideh-and-amin/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="شیده و امین">
+<meta property="og:title" content="دعوت‌نامه عروسی شیده و امین">
+<meta property="og:description" content="از اینکه در شادی ما شریک هستید، خوشحالیم. برای دیدن دعوت‌نامه و ثبت پاسخ، لینک را باز کنید.">
+<meta property="og:url" content="https://behniafb.github.io/shideh-and-amin/">
+<meta property="og:image" content="https://behniafb.github.io/shideh-and-amin/images/first-page-postal.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="941">
+<meta property="og:image:height" content="1672">
+<meta property="og:image:alt" content="جلد کارت دعوت عروسی شیده و امین">
 <style>
 @font-face { font-family: 'Wedding Nastaliq'; src: url('fonts/NotoNastaliqUrdu.ttf') format('truetype'); font-weight: 400 700; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Wedding Zeytoon'; src: url('fonts/IRZeytoon.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { background: #f5f0e8; display: grid; place-items: center; padding: 12px; font-family: 'Wedding Zeytoon', Tahoma, sans-serif; }
 #toggle { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .stage { width: min(100%, 560px); }
@@ -18,6 +33,7 @@ body { background: #f5f0e8; display: grid; place-items: center; padding: 12px; f
 #toggle:checked ~ .stage .cover-panel { display: none; }
 #toggle:checked ~ .stage .invite-panel { display: block; }
 .panel img { display: block; width: 100%; height: auto; box-shadow: 0 8px 28px rgba(65,49,32,.14); }
+.panel img, .opening-video { border-radius: 16px; }
 .panel:focus-visible { outline: 2px solid #626246; outline-offset: -2px; }
 .opening-video { position: absolute; inset: 0 0 auto; display: block; width: 100%; height: auto; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .35s ease; }
 .stage.is-opening .opening-video { opacity: 1; visibility: visible; }
@@ -35,8 +51,7 @@ body { background: #f5f0e8; display: grid; place-items: center; padding: 12px; f
 .rsvp-field { display: grid; gap: 7px; margin-top: 16px; }
 .rsvp-field > label, .rsvp legend { font-size: 19px; }
 .rsvp input[type="text"], .rsvp input[type="tel"] { width: 100%; min-width: 0; border: 1px solid #d5c9ad; background: #fffcf5; color: #514b3c; border-radius: 9px; padding: 8px 14px; font: inherit; }
-.rsvp input::placeholder { color: #746b5d; opacity: 1; }
-.rsvp input[type="tel"], .rsvp input[inputmode="numeric"] { min-height: 54px; font: 18px/1.8 'Wedding Zeytoon', Tahoma, sans-serif; }
+.rsvp input[type="tel"] { min-height: 54px; font: 18px/1.8 'Wedding Zeytoon', Tahoma, sans-serif; }
 .rsvp fieldset { border: 0; padding: 0; margin: 20px 0 0; min-width: 0; }
 .rsvp legend { padding: 0; margin-bottom: 8px; }
 .rsvp-choices { display: grid; gap: 9px; }
@@ -101,8 +116,8 @@ body { background: #f5f0e8; display: grid; place-items: center; padding: 12px; f
     </div>
     <nav class="lt1-event__links" aria-label="انتخاب مسیریاب">
       <a class="lt1-event__link" href="https://balad.ir/location?latitude=35.6610533&amp;longitude=51.096484&amp;zoom=16" target="_blank" rel="noopener noreferrer" aria-label="مسیریابی با بلد"><img src="images/navigation/balad.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>بلد</span></a>
-      <a class="lt1-event__link" href="https://nshn.ir/maps?destination=35.6610533%2C51.096484&amp;type=drive" target="_blank" rel="noopener noreferrer" aria-label="مسیریابی با نشان"><img src="images/navigation/neshan.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>نشان</span></a>
       <a class="lt1-event__link" href="https://www.google.com/maps/dir/?api=1&amp;destination=35.6610533%2C51.096484&amp;travelmode=driving&amp;dir_action=navigate" target="_blank" rel="noopener noreferrer" aria-label="مسیریابی با گوگل مپ"><img src="images/navigation/google-map.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>گوگل مپ</span></a>
+      <a class="lt1-event__link" href="https://nshn.ir/maps?destination=35.6610533%2C51.096484&amp;type=drive" target="_blank" rel="noopener noreferrer" aria-label="مسیریابی با نشان"><img src="images/navigation/neshan.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>نشان</span></a>
       <a class="lt1-event__link" href="https://waze.com/ul?ll=35.6610533%2C51.096484&amp;navigate=yes&amp;zoom=17&amp;utm_source=wedcard" target="_blank" rel="noopener noreferrer" aria-label="مسیریابی با ویز"><img src="images/navigation/waze.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>ویز</span></a>
     </nav>
   </section>
@@ -115,12 +130,12 @@ body { background: #f5f0e8; display: grid; place-items: center; padding: 12px; f
     </div>
     <form id="rsvp-form">
       <div class="rsvp-field">
-        <label for="rsvp-family">نام خانوادگی</label>
-        <input id="rsvp-family" name="family" type="text" autocomplete="family-name" maxlength="100" placeholder="احمدی" required>
+        <label for="rsvp-family">نام و نام خانوادگی</label>
+        <input id="rsvp-family" name="family" type="text" autocomplete="name" maxlength="100" required>
       </div>
       <div class="rsvp-field">
         <label for="rsvp-phone">شمارهٔ تماس</label>
-        <input id="rsvp-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" dir="ltr" placeholder="09123456789" required>
+        <input id="rsvp-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" dir="ltr" required>
       </div>
       <fieldset>
         <legend>در جشن حضور دارید؟</legend>
@@ -129,10 +144,6 @@ body { background: #f5f0e8; display: grid; place-items: center; padding: 12px; f
           <label class="rsvp-choice"><input type="radio" name="attendance" value="no">متأسفانه نمی‌توانیم بیاییم</label>
         </div>
       </fieldset>
-      <div class="rsvp-field" id="rsvp-count-field">
-        <label for="rsvp-count">تعداد نفرات، با احتساب خودتان</label>
-        <input id="rsvp-count" name="guests" type="text" inputmode="numeric" maxlength="3" value="۱" required>
-      </div>
       <button id="rsvp-submit" type="submit" disabled>ثبت پاسخ</button>
       <p class="rsvp-note">شمارهٔ تماس برای هماهنگی جشن دریافت می‌شود.</p>
       <p id="rsvp-status" class="rsvp-status" role="status" aria-live="polite" hidden></p>
@@ -146,6 +157,7 @@ const music = document.getElementById('wedding-music');
 
 function playMusic() {
   music.play().then(() => {
+    music.removeEventListener('canplay', playMusic);
     document.removeEventListener('click', playMusic);
     document.removeEventListener('keydown', playMusic);
   }).catch(error => {
@@ -158,6 +170,7 @@ function playMusic() {
 
 document.addEventListener('click', playMusic);
 document.addEventListener('keydown', playMusic);
+music.addEventListener('canplay', playMusic, { once: true });
 playMusic();
 </script>
 <script src="rsvp.js"></script>
