@@ -28,7 +28,7 @@ html { scroll-behavior: smooth; }
 body { background: #f5f0e8; display: grid; place-items: center; padding: 12px; font-family: 'Wedding Zeytoon', Tahoma, sans-serif; font-size: 18px; }
 #toggle { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .stage { width: min(100%, 560px); }
-.card-frame { position: relative; overflow: hidden; transition: height .35s ease; }
+.card-frame { position: relative; overflow: hidden; border-radius: 16px; background-color: #f5f0e8; transition: height .35s ease; }
 .panel { display: none; cursor: pointer; }
 .cover-panel { display: block; }
 #toggle:checked ~ .stage .cover-panel { display: none; }
