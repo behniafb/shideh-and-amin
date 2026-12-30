@@ -1,0 +1,85 @@
+name: Publish GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - .github/workflows/publish-pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, Windows, X64, wedding-pages]
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
+
+      - name: Prepare the published site
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $siteRoot = Join-Path $env:RUNNER_TEMP "wedding-pages-$env:GITHUB_RUN_ID"
+          New-Item -ItemType Directory -Force -Path $siteRoot | Out-Null
+
+          $rootFiles = @(
+            'index.html',
+            'invitation.js',
+            'rsvp.js',
+            'Idea 1 - Gibran Alcocer.mp3',
+            'favicon.ico',
+            'robots.txt'
+          )
+          foreach ($relativePath in $rootFiles) {
+            $sourcePath = Join-Path $env:GITHUB_WORKSPACE $relativePath
+            if (Test-Path -LiteralPath $sourcePath -PathType Leaf) {
+              Copy-Item -LiteralPath $sourcePath -Destination (Join-Path $siteRoot $relativePath)
+            }
+          }
+
+          $assetTypes = @{
+            images = @('.jpg', '.jpeg', '.png', '.gif', '.webp', '.avif', '.svg', '.ico', '.mp4', '.webm')
+            fonts = @('.ttf', '.otf', '.woff', '.woff2', '.txt', '.md')
+          }
+          foreach ($folder in $assetTypes.Keys) {
+            $sourceRoot = Join-Path $env:GITHUB_WORKSPACE $folder
+            if (-not (Test-Path -LiteralPath $sourceRoot -PathType Container)) {
+              continue
+            }
+            foreach ($sourceFile in Get-ChildItem -LiteralPath $sourceRoot -Recurse -File) {
+              if ($assetTypes[$folder] -notcontains $sourceFile.Extension.ToLowerInvariant()) {
+                continue
+              }
+              $relativePath = $sourceFile.FullName.Substring($sourceRoot.Length + 1)
+              $destinationPath = Join-Path (Join-Path $siteRoot $folder) $relativePath
+              $destinationFolder = [System.IO.Path]::GetDirectoryName($destinationPath)
+              New-Item -ItemType Directory -Force -Path $destinationFolder | Out-Null
+              Copy-Item -LiteralPath $sourceFile.FullName -Destination $destinationPath
+            }
+          }
+
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: ${{ runner.temp }}/wedding-pages-${{ github.run_id }}
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
