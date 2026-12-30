@@ -26,7 +26,7 @@ jobs:
   deploy:
     if: github.ref == 'refs/heads/main'
     runs-on: >-
-      ${{ fromJSON(inputs.github_hosted && '"ubuntu-slim"' ||
+      ${{ fromJSON(inputs.github_hosted && '"macos-15"' ||
           '["self-hosted", "Windows", "X64", "wedding-pages"]') }}
     environment:
       name: github-pages
@@ -43,7 +43,11 @@ jobs:
       - name: Prepare the published site
         shell: bash
         run: |
-          python - <<'PY'
+          python_command=python3
+          if [ "$RUNNER_OS" = Windows ]; then
+            python_command=python
+          fi
+          "$python_command" - <<'PY'
           import os
           from pathlib import Path
           import shutil
