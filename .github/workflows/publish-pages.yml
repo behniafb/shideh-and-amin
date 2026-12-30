@@ -4,14 +4,7 @@ on:
   push:
     branches:
       - main
-    paths-ignore:
-      - .github/workflows/publish-pages.yml
   workflow_dispatch:
-    inputs:
-      github_hosted:
-        description: Use a GitHub hosted runner for this deployment
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -25,9 +18,7 @@ concurrency:
 jobs:
   deploy:
     if: github.ref == 'refs/heads/main'
-    runs-on: >-
-      ${{ fromJSON(inputs.github_hosted && '"macos-15"' ||
-          '["self-hosted", "Windows", "X64", "wedding-pages"]') }}
+    runs-on: [self-hosted, wedding-pages]
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
