@@ -76,7 +76,6 @@
       if (event.key === 'Enter' || event.key === ' ') action(event);
     });
   });
-  video.addEventListener('timeupdate', () => { if (video.currentTime >= 4.3) { video.pause(); revealInvitation(); } });
   video.addEventListener('ended', revealInvitation);
   video.addEventListener('error', revealInvitation);
   window.addEventListener('resize', () => {
