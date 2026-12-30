@@ -26,7 +26,7 @@ jobs:
   deploy:
     if: github.ref == 'refs/heads/main'
     runs-on: >-
-      ${{ fromJSON(inputs.github_hosted && '"ubuntu-latest"' ||
+      ${{ fromJSON(inputs.github_hosted && '"ubuntu-slim"' ||
           '["self-hosted", "Windows", "X64", "wedding-pages"]') }}
     environment:
       name: github-pages
